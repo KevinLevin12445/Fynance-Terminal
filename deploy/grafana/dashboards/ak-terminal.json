@@ -1,0 +1,38 @@
+{
+  "title": "AK-TERMINAL Overview",
+  "uid": "ak-terminal-main",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "System Health",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "up{job=\"ak-terminal\"}", "legendFormat": "up" }]
+    },
+    {
+      "id": 2,
+      "title": "Market Tick Rate",
+      "type": "graph",
+      "gridPos": { "h": 8, "w": 12, "x": 6, "y": 0 },
+      "targets": [{ "expr": "rate(ak_market_ticks_total[1m])", "legendFormat": "ticks/s" }]
+    },
+    {
+      "id": 3,
+      "title": "Risk VaR",
+      "type": "gauge",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 4 },
+      "targets": [{ "expr": "ak_risk_var_pct", "legendFormat": "VaR %" }]
+    },
+    {
+      "id": 4,
+      "title": "Order Execution Latency",
+      "type": "heatmap",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [{ "expr": "histogram_quantile(0.95, rate(ak_execution_latency_bucket[5m]))" }]
+    }
+  ]
+}

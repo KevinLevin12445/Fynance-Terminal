@@ -1,0 +1,15 @@
+[package]
+name = "ak-integration-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+ak-intelligence = { path = "../../crates/ak-intelligence" }
+ak-optimization = { path = "../../crates/ak-optimization" }
+ak-risk = { path = "../../crates/ak-risk" }
+ak-market-data = { path = "../../crates/ak-market-data" }
+
+[[test]]
+name = "integration"
+path = "../rust/integration_test.rs"

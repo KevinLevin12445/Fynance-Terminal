@@ -1,0 +1,33 @@
+[package]
+name = "ak-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+ak-common = { path = "../ak-common" }
+ak-events = { path = "../ak-events" }
+ak-db = { path = "../ak-db" }
+ak-market-data = { path = "../ak-market-data" }
+ak-portfolio = { path = "../ak-portfolio" }
+ak-risk = { path = "../ak-risk" }
+ak-execution = { path = "../ak-execution" }
+ak-research = { path = "../ak-research" }
+ak-intelligence = { path = "../ak-intelligence" }
+ak-yield = { path = "../ak-yield" }
+ak-volatility = { path = "../ak-volatility" }
+ak-strategy = { path = "../ak-strategy" }
+ak-reporting = { path = "../ak-reporting" }
+ak-optimization = { path = "../ak-optimization" }
+ak-ai = { path = "../ak-ai" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+reqwest = { workspace = true }

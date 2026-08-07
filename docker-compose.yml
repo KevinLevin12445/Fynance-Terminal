@@ -1,0 +1,91 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ak-terminal-postgres
+    environment:
+      POSTGRES_USER: ak_terminal
+      POSTGRES_PASSWORD: ak_terminal_dev
+      POSTGRES_DB: ak_terminal
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ak_terminal -d ak_terminal"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: ak-terminal-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  analytics:
+    build:
+      context: ./analytics/python
+      dockerfile: Dockerfile
+    container_name: ak-terminal-analytics
+    ports:
+      - "8765:8765"
+    environment:
+      PYTHONUNBUFFERED: "1"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8765/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    profiles:
+      - analytics
+
+  mt5-bridge:
+    build:
+      context: ./bridge/mt5
+      dockerfile: Dockerfile
+    container_name: ak-terminal-mt5-bridge
+    ports:
+      - "8228:8228"
+    environment:
+      MT5_BRIDGE_PORT: "8228"
+      MT5_PATH: ${MT5_PATH:-}
+    network_mode: host
+    profiles:
+      - mt5
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: ak-terminal-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    profiles:
+      - monitoring
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    container_name: ak-terminal-grafana
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ak_terminal
+    volumes:
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - prometheus
+    profiles:
+      - monitoring
+
+volumes:
+  postgres_data:
+  redis_data:

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.tauri.app/config/2/capability",
+  "identifier": "default",
+  "description": "Default capabilities for AK-TERMINAL",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "shell:allow-open",
+    {
+      "identifier": "shell:allow-execute",
+      "allow": [
+        {
+          "name": "ak-mt5-bridge",
+          "sidecar": true
+        },
+        {
+          "name": "binaries/ak-mt5-bridge",
+          "sidecar": true
+        }
+      ]
+    }
+  ]
+}

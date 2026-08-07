@@ -1,0 +1,42 @@
+{
+  "name": "ak-terminal-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "powershell -ExecutionPolicy Bypass -File ..\\..\\scripts\\kill-port.ps1 -Port 1420",
+    "dev": "vite",
+    "dev:full": "powershell -ExecutionPolicy Bypass -File ..\\..\\scripts\\start-dev.ps1",
+    "dev:clean": "powershell -ExecutionPolicy Bypass -File ..\\..\\scripts\\start-dev.ps1 -Clean",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "build:pc": "powershell -ExecutionPolicy Bypass -File ..\\..\\scripts\\build-app.ps1",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.2.0",
+    "@tauri-apps/plugin-shell": "^2.2.0",
+    "buffer": "^6.0.3",
+    "lightweight-charts": "^4.2.1",
+    "plotly.js": "^2.35.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-plotly.js": "^2.6.0",
+    "three": "^0.170.0",
+    "xlsx": "^0.18.5",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

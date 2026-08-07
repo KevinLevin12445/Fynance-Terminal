@@ -1,0 +1,13 @@
+{
+  "name": "ak-terminal",
+  "private": true,
+  "scripts": {
+    "dev":          "powershell -ExecutionPolicy Bypass -File scripts\\start-dev.ps1",
+    "dev:full":     "powershell -ExecutionPolicy Bypass -File scripts\\start-dev.ps1",
+    "dev:clean":    "powershell -ExecutionPolicy Bypass -File scripts\\start-dev.ps1 -Clean",
+    "dev:bridge":   "powershell -ExecutionPolicy Bypass -File scripts\\start-dev.ps1 -BridgeOnly",
+    "build:pc":     "powershell -ExecutionPolicy Bypass -File scripts\\build-app.ps1",
+    "build:sidecar":"powershell -ExecutionPolicy Bypass -File scripts\\build-bridge-sidecar.ps1",
+    "tauri:build":  "npm --prefix apps/desktop run tauri -- build"
+  }
+}

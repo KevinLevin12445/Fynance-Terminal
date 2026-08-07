@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PortfolioMetricsRequest",
+  "type": "object",
+  "required": ["returns", "benchmark_returns"],
+  "properties": {
+    "returns": { "type": "array", "items": { "type": "number" } },
+    "benchmark_returns": { "type": "array", "items": { "type": "number" } },
+    "risk_free_rate": { "type": "number", "default": 0.05 },
+    "periods_per_year": { "type": "number", "default": 252 }
+  }
+}
